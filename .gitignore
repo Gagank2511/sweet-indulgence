@@ -31,5 +31,11 @@ yarn-debug.log*
 coverage/
 .nyc_output/
 
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+prisma/dev.db
+
 # OS
 Thumbs.db
