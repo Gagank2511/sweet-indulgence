@@ -152,3 +152,113 @@ sweet-indulgence/
         ├── store/             # Zustand state management
         └── types/             # TypeScript type definitions
 ```
+
+## Environment Variables
+
+Create a `.env` file in the `backend/` directory with the following configuration:
+
+```env
+# Database
+DATABASE_URL="file:./dev.db"
+
+# JWT Authentication
+JWT_SECRET=your_very_long_and_secure_random_string_here_min_32_chars
+
+# API Configuration
+PORT=5001
+NODE_ENV=development
+
+# Frontend URL (for CORS)
+FRONTEND_URL=http://localhost:3000
+```
+
+**Important**: Generate a strong `JWT_SECRET` using a random string generator. Never commit `.env` to version control.
+
+## Security Considerations
+
+This prototype implements security best practices for development:
+
+- **Password hashing**: All passwords are hashed with bcrypt (cost factor 12)
+- **JWT authentication**: Bearer tokens expire after 24 hours (configurable)
+- **Input validation**: Express-validator sanitises all user inputs
+- **CORS**: Configured to accept requests from the frontend domain only
+- **Error handling**: Stack traces are hidden in production mode
+
+**For production deployment**, additional measures are recommended:
+
+- Enable HTTPS/TLS encryption
+- Use environment-specific configurations
+- Implement rate limiting on authentication endpoints
+- Store JWT tokens in `httpOnly` cookies instead of `localStorage`
+- Add CSRF protection middleware
+- Regular dependency security audits with `npm audit`
+
+## Troubleshooting
+
+### Backend won't start
+
+- Ensure Node.js 18+ is installed: `node --version`
+- Check port 5001 is not in use: `netstat -ano | findstr :5001` (Windows)
+- Clear npm cache: `npm cache clean --force`
+- Reinstall dependencies: `rm -rf node_modules && npm install`
+
+### Frontend build errors
+
+- Delete node_modules and reinstall: `rm -rf node_modules && npm install`
+- Clear TypeScript cache: `npx tsc --noEmit`
+- Check TypeScript version compatibility
+
+### Database issues
+
+- Reset database: `npx prisma migrate reset` (development only)
+- View database: `npx prisma studio`
+- Check migrations applied: `npx prisma migrate status`
+
+### JWT/Authentication errors
+
+- Verify `JWT_SECRET` is set in `.env`
+- Check token hasn't expired (24-hour expiry)
+- Clear browser storage and re-login: `localStorage.clear()`
+
+### CORS errors
+
+- Ensure `FRONTEND_URL` in `.env` matches your frontend URL
+- Check backend is running and accessible
+
+## Contributing
+
+Contributions are welcome! Please follow these guidelines:
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit changes with clear messages: `git commit -m 'Add feature description'`
+4. Push to your branch: `git push origin feature/your-feature`
+5. Submit a pull request with a description of changes
+
+**Code standards:**
+- Use consistent indentation (2 spaces)
+- Follow existing code style and patterns
+- Add comments for complex logic
+- Run tests before submitting: `npm test`
+- Keep commits atomic and focused
+
+## License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
+
+## Acknowledgements
+
+- Built as a BSc Software Development dissertation project at UCEN Manchester
+- Supervised by [Supervisor Name] in the academic year 2025–2026
+- Special thanks to the open-source community for the excellent tooling and libraries
+
+## Contact & Support
+
+For questions, issues, or feedback regarding this project:
+
+- **Author**: [Your Name]
+- **Email**: [your.email@example.com]
+- **University**: UCEN Manchester
+- **Academic Year**: 2025–2026
+
+**Issue reporting**: Please use the GitHub Issues page to report bugs or request features with detailed descriptions and reproduction steps.
